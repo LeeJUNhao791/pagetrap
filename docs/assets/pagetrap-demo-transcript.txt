@@ -1,0 +1,24 @@
+=== pagetrap offline Android 16 KB runtime trap scanner demo ===
+
+[1/3] scan examples/vendor-16kb-trap.aar --src examples/jni --out <new-dir> (6.10 ms)
+      Result          : FAIL (exit 1) | elf64=1 (PT_LOAD 16K ok=1) | blocking=10/10
+      Rule counts     : {"PT101": 2, "PT102": 3, "PT103": 1, "PT201": 1, "PT202": 1, "PT203": 2}
+      - PT101 [HIGH] (hardcoded-page-size-constant, conf=high) @ jni/ringbuf.cpp:6
+      - PT101 [HIGH] (memory-api-hardcoded-literal, conf=high) @ jni/ringbuf.cpp:12
+      - PT102 [MEDIUM] (missing-runtime-page-query, conf=medium) @ jni/ringbuf.cpp:6
+      - PT102 [HIGH] (manual-page-bit-arithmetic, conf=high) @ jni/ringbuf.cpp:9
+      - PT102 [HIGH] (manual-page-bit-arithmetic, conf=high) @ jni/ringbuf.cpp:10
+      - PT103 [MEDIUM] (cmake-missing-16k-flag, conf=medium) @ jni/CMakeLists.txt:4
+      - PT201 [HIGH] (mmap-without-page-query, conf=heuristic_high) @ examples/vendor-16kb-trap.aar!/jni/arm64-v8a/libvendortrap.so:.dynsym
+      - PT202 [MEDIUM] (relro-rw-page-overlap, conf=medium) @ examples/vendor-16kb-trap.aar!/jni/arm64-v8a/libvendortrap.so:PT_GNU_RELRO
+      - PT203 [MEDIUM] (text-page-size-immediate, conf=heuristic_low_medium) @ examples/vendor-16kb-trap.aar!/jni/arm64-v8a/libvendortrap.so:.text
+      - PT203 [MEDIUM] (allocator-signature, conf=heuristic_medium) @ examples/vendor-16kb-trap.aar!/jni/arm64-v8a/libvendortrap.so:symbols/.rodata
+      Reports written : report.json, report.md, report.html (create-only, zero-script CSP HTML)
+
+[2/3] scan examples/vendor-clean.aar --src examples/jni-clean (3.23 ms)
+      Result          : PASS (exit 0) | elf64=1 (PT_LOAD 16K ok=1) | findings=0
+
+[3/3] scan examples/vendor-clean.aar --out <existing-dir>
+      Result          : UNABLE (exit 2) | [UNABLE] E_OUTPUT_EXISTS — create-only guard refused existing directory
+
+Total offline scan time: 9.33 ms (synthetic offline fixtures, zero network calls, zero objdump/NDK/Gradle deps)

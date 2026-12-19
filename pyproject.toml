@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pagetrap"
+version = "0.1.0rc1"
+description = "Don't trust readelf alone for Android 16 KB pages: scan .so, .aar, .apk, .aab, and JNI C/C++/Rust sources for hardcoded 4096 assumptions, missing sysconf/getpagesize imports, and RELRO/allocator traps offline."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "LeeJUNhao791"}]
+dependencies = []
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Build Tools",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/LeeJUNhao791/pagetrap"
+Repository = "https://github.com/LeeJUNhao791/pagetrap"
+Issues = "https://github.com/LeeJUNhao791/pagetrap/issues"
+
+[project.scripts]
+pagetrap = "pagetrap.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
