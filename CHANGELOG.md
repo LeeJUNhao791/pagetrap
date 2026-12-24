@@ -2,6 +2,14 @@
 
 All notable changes to `pagetrap` are documented in this file.
 
+## [v0.1.0] - 2026-12-24
+
+First stable release (`0.1.0` in `pyproject.toml`; `pagetrap --version` outputs `pagetrap 0.1.0`).
+
+### Changed
+- Promoted `v0.1.0-preview.1` to stable `v0.1.0` after full unit-test (23/23), three-state exit contract (`0`/`1`/`2`), ELF64/source rule coverage (`PT1xx`–`PT3xx`), `<USER_HOME>`/`<REDACTED_SECRET>` redaction, and zero-script CSP HTML report verification.
+- Updated release badges, SVG version badge, and packaging metadata (`pyproject.toml` `0.1.0`, `Development Status :: 4 - Beta`).
+
 ## [v0.1.0-preview.1] - 2026-12-19
 
 ### Added

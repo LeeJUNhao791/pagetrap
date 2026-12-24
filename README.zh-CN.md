@@ -1,14 +1,14 @@
 # pagetrap
 
 [![CI](https://github.com/LeeJUNhao791/pagetrap/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LeeJUNhao791/pagetrap/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/pagetrap?include_prereleases)](https://github.com/LeeJUNhao791/pagetrap/releases)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/pagetrap)](https://github.com/LeeJUNhao791/pagetrap/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 [English](README.md) | **简体中文**
 
 **别只信 `readelf` 的 16 KB 对齐检查：毫秒级离线捕获 `.so`、`.aar`、`.apk`、`.aab` 与 JNI 源码中硬编码 `PAGE_SIZE=4096`、缺失 `sysconf`/`getpagesize` 导入以及 RELRO/分配器运行时陷阱。**
 
-> 请在全新虚拟环境中安装此 GitHub 预览版。
+> 建议在全新虚拟环境中安装 `v0.1.0`（`pip install .` 或可编辑安装）。GitHub 标签 `v0.1.0` 与 `pyproject.toml` 中的 `0.1.0` 一致；`pagetrap --version` 输出 `pagetrap 0.1.0`。
 
 *纯 Python 3.11+ 标准库 &middot; 零第三方运行时依赖 &middot; 零 `objdump`/NDK/Gradle 依赖 &middot; 跨平台（Linux / macOS / Windows）*
 
@@ -82,7 +82,7 @@ pagetrap scan path/to/app-release.aab --format json --fail-on medium
 | 命令 | 用途 | 关键参数 |
 | --- | --- | --- |
 | `pagetrap scan <target>` | 只读静态扫描 `.so`、`.aar`、`.apk`、`.aab` 或源码目录 | `--src <jni-cpp-dir>`, `--out <new-dir>`, `--format text\|json`, `--fail-on high\|medium\|low`, `--max-file-bytes N`, `--max-entries N` |
-| `pagetrap --version` | 输出已安装版本号（`pagetrap 0.1.0-preview.1`）并退出 `0` | — |
+| `pagetrap --version` | 输出已安装版本号（`pagetrap 0.1.0`）并退出 `0` | — |
 
 ### 三态退出码契约
 

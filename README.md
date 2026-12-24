@@ -1,14 +1,14 @@
 # pagetrap
 
 [![CI](https://github.com/LeeJUNhao791/pagetrap/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LeeJUNhao791/pagetrap/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/pagetrap?include_prereleases)](https://github.com/LeeJUNhao791/pagetrap/releases)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/pagetrap)](https://github.com/LeeJUNhao791/pagetrap/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **English** | [简体中文](README.zh-CN.md)
 
 **Don't trust `readelf` alone for Android 16 KB pages: catch hardcoded `PAGE_SIZE=4096` traps, missing `sysconf`/`getpagesize` imports, and RELRO/allocator risks in `.so`, `.aar`, `.apk`, `.aab`, and JNI sources — offline in milliseconds.**
 
-> Install this GitHub preview in a fresh virtual environment.
+> Install `v0.1.0` in a fresh virtual environment (`pip install .` or editable install). GitHub tag `v0.1.0` matches `pyproject.toml` `0.1.0`; `pagetrap --version` prints `pagetrap 0.1.0`.
 
 *Pure Python 3.11+ standard library &middot; Zero third-party runtime dependencies &middot; Zero `objdump`/NDK/Gradle dependency &middot; Cross-platform (Linux, macOS, Windows)*
 
@@ -82,7 +82,7 @@ pagetrap scan path/to/app-release.aab --format json --fail-on medium
 | Command | Purpose | Key Flags |
 | --- | --- | --- |
 | `pagetrap scan <target>` | Read-only static scan of `.so`, `.aar`, `.apk`, `.aab`, or source directory | `--src <jni-cpp-dir>`, `--out <new-dir>`, `--format text\|json`, `--fail-on high\|medium\|low`, `--max-file-bytes N`, `--max-entries N` |
-| `pagetrap --version` | Print installed version (`pagetrap 0.1.0-preview.1`) and exit `0` | — |
+| `pagetrap --version` | Print installed version (`pagetrap 0.1.0`) and exit `0` | — |
 
 ### Three-State Exit Contract
 
