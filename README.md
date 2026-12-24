@@ -8,7 +8,7 @@
 
 **Don't trust `readelf` alone for Android 16 KB pages: catch hardcoded `PAGE_SIZE=4096` traps, missing `sysconf`/`getpagesize` imports, and RELRO/allocator risks in `.so`, `.aar`, `.apk`, `.aab`, and JNI sources — offline in milliseconds.**
 
-> Install `v0.1.0` in a fresh virtual environment (`pip install .` or editable install). GitHub tag `v0.1.0` matches `pyproject.toml` `0.1.0`; `pagetrap --version` prints `pagetrap 0.1.0`.
+> Install `v0.1.0` via PyPI once published (`pip install pagetrap` / `uvx pagetrap`) or from source in a fresh virtual environment (`pip install .`). GitHub tag `v0.1.0` matches `pyproject.toml` `0.1.0`; `pagetrap --version` prints `pagetrap 0.1.0`.
 
 *Pure Python 3.11+ standard library &middot; Zero third-party runtime dependencies &middot; Zero `objdump`/NDK/Gradle dependency &middot; Cross-platform (Linux, macOS, Windows)*
 
@@ -34,6 +34,14 @@ Passing `readelf -l` (`PT_LOAD p_align >= 16384`) is necessary—but **not suffi
 
 ## 15-Second Quickstart
 
+### Install from PyPI (once published)
+
+```bash
+# Install into a virtual environment, or run ephemerally with uvx
+pip install pagetrap
+uvx pagetrap --version
+```
+
 ### Run without installing
 
 ```bash
@@ -41,7 +49,7 @@ PYTHONPATH=src python -B -m pagetrap --version
 python -B examples/run_demo.py
 ```
 
-### Editable install (optional)
+### Source / editable install
 
 ```bash
 python -m pip install --no-deps -e .

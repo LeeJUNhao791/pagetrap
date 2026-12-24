@@ -194,6 +194,9 @@ def _empty_jar_bytes() -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         info = zipfile.ZipInfo("META-INF/MANIFEST.MF", date_time=FIXED_ZIP_TIME)
+        info.create_system = 3
+        info.compress_type = zipfile.ZIP_DEFLATED
+        info.external_attr = 0o100644 << 16
         zf.writestr(info, b"Manifest-Version: 1.0\n")
     return buf.getvalue()
 
@@ -215,6 +218,8 @@ def build_aar_bytes(so_name: str, so_bytes: bytes, *, abi: str = "arm64-v8a", pa
             key=lambda item: item[0],
         ):
             info = zipfile.ZipInfo(arcname, date_time=FIXED_ZIP_TIME)
+            info.create_system = 3
+            info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             zf.writestr(info, payload)
     return buf.getvalue()

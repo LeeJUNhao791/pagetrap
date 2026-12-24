@@ -6,10 +6,12 @@ build-backend = "setuptools.build_meta"
 name = "pagetrap"
 version = "0.1.0"
 description = "Don't trust readelf alone for Android 16 KB pages: scan .so, .aar, .apk, .aab, and JNI C/C++/Rust sources for hardcoded 4096 assumptions, missing sysconf/getpagesize imports, and RELRO/allocator traps offline."
-readme = "README.md"
+readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.11"
 license = "MIT"
+license-files = ["LICENSE"]
 authors = [{name = "LeeJUNhao791"}]
+keywords = ["android", "16kb", "page-size", "elf", "ndk", "jni", "static-analysis", "compatibility"]
 dependencies = []
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -28,6 +30,7 @@ classifiers = [
 Homepage = "https://github.com/LeeJUNhao791/pagetrap"
 Repository = "https://github.com/LeeJUNhao791/pagetrap"
 Issues = "https://github.com/LeeJUNhao791/pagetrap/issues"
+Changelog = "https://github.com/LeeJUNhao791/pagetrap/blob/main/CHANGELOG.md"
 
 [project.scripts]
 pagetrap = "pagetrap.cli:main"

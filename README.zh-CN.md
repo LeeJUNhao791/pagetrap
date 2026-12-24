@@ -8,7 +8,7 @@
 
 **别只信 `readelf` 的 16 KB 对齐检查：毫秒级离线捕获 `.so`、`.aar`、`.apk`、`.aab` 与 JNI 源码中硬编码 `PAGE_SIZE=4096`、缺失 `sysconf`/`getpagesize` 导入以及 RELRO/分配器运行时陷阱。**
 
-> 建议在全新虚拟环境中安装 `v0.1.0`（`pip install .` 或可编辑安装）。GitHub 标签 `v0.1.0` 与 `pyproject.toml` 中的 `0.1.0` 一致；`pagetrap --version` 输出 `pagetrap 0.1.0`。
+> 发布至 PyPI 后可直接安装 `v0.1.0`（`pip install pagetrap` / `uvx pagetrap`），也可在全新虚拟环境中从源码安装（`pip install .`）。GitHub 标签 `v0.1.0` 与 `pyproject.toml` 中的 `0.1.0` 一致；`pagetrap --version` 输出 `pagetrap 0.1.0`。
 
 *纯 Python 3.11+ 标准库 &middot; 零第三方运行时依赖 &middot; 零 `objdump`/NDK/Gradle 依赖 &middot; 跨平台（Linux / macOS / Windows）*
 
@@ -34,6 +34,14 @@
 
 ## 15 秒快速上手
 
+### 从 PyPI 安装（发布后可用）
+
+```bash
+# 安装到虚拟环境，或通过 uvx 临时运行
+pip install pagetrap
+uvx pagetrap --version
+```
+
 ### 免安装直接运行
 
 ```bash
@@ -41,7 +49,7 @@ PYTHONPATH=src python -B -m pagetrap --version
 python -B examples/run_demo.py
 ```
 
-### 可选本地安装
+### 源码 / 可编辑安装
 
 ```bash
 python -m pip install --no-deps -e .
