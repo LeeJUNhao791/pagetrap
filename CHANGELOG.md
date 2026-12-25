@@ -2,6 +2,15 @@
 
 All notable changes to `pagetrap` are documented in this file.
 
+## [v0.1.1] - 2026-12-25
+
+Maintenance release (`0.1.1` in `pyproject.toml`; `pagetrap --version` outputs `pagetrap 0.1.1`).
+
+### Changed
+- Aligned `.github/workflows/publish-pypi.yml` (OIDC Trusted Publishing for `pagetrap`), PEP 639 packaging metadata (`pyproject.toml`), `MANIFEST.in` source-distribution rules, and macOS CI matrix trimming inside the tagged `v0.1.1` release.
+- Included the cross-OS deterministic AAR `ZipInfo` fix (`create_system=3`, `external_attr`, `ZIP_DEFLATED` in `examples/build_fixtures.py` and regenerated synthetic AAR fixtures).
+- Bumped package version, CLI `--version` output (`pagetrap 0.1.1`), SVG version badge, and README references from `0.1.0` to `0.1.1`.
+
 ## [v0.1.0] - 2026-12-24
 
 First stable release (`0.1.0` in `pyproject.toml`; `pagetrap --version` outputs `pagetrap 0.1.0`).

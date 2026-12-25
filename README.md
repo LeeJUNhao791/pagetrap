@@ -8,7 +8,7 @@
 
 **Don't trust `readelf` alone for Android 16 KB pages: catch hardcoded `PAGE_SIZE=4096` traps, missing `sysconf`/`getpagesize` imports, and RELRO/allocator risks in `.so`, `.aar`, `.apk`, `.aab`, and JNI sources — offline in milliseconds.**
 
-> Install `v0.1.0` via PyPI once published (`pip install pagetrap` / `uvx pagetrap`) or from source in a fresh virtual environment (`pip install .`). GitHub tag `v0.1.0` matches `pyproject.toml` `0.1.0`; `pagetrap --version` prints `pagetrap 0.1.0`.
+> Install `v0.1.1` via PyPI once published (`pip install pagetrap` / `uvx pagetrap`) or from source in a fresh virtual environment (`pip install .`). GitHub tag `v0.1.1` matches `pyproject.toml` `0.1.1`; `pagetrap --version` prints `pagetrap 0.1.1`.
 
 *Pure Python 3.11+ standard library &middot; Zero third-party runtime dependencies &middot; Zero `objdump`/NDK/Gradle dependency &middot; Cross-platform (Linux, macOS, Windows)*
 
@@ -90,7 +90,7 @@ pagetrap scan path/to/app-release.aab --format json --fail-on medium
 | Command | Purpose | Key Flags |
 | --- | --- | --- |
 | `pagetrap scan <target>` | Read-only static scan of `.so`, `.aar`, `.apk`, `.aab`, or source directory | `--src <jni-cpp-dir>`, `--out <new-dir>`, `--format text\|json`, `--fail-on high\|medium\|low`, `--max-file-bytes N`, `--max-entries N` |
-| `pagetrap --version` | Print installed version (`pagetrap 0.1.0`) and exit `0` | — |
+| `pagetrap --version` | Print installed version (`pagetrap 0.1.1`) and exit `0` | — |
 
 ### Three-State Exit Contract
 

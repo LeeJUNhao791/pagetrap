@@ -8,7 +8,7 @@
 
 **别只信 `readelf` 的 16 KB 对齐检查：毫秒级离线捕获 `.so`、`.aar`、`.apk`、`.aab` 与 JNI 源码中硬编码 `PAGE_SIZE=4096`、缺失 `sysconf`/`getpagesize` 导入以及 RELRO/分配器运行时陷阱。**
 
-> 发布至 PyPI 后可直接安装 `v0.1.0`（`pip install pagetrap` / `uvx pagetrap`），也可在全新虚拟环境中从源码安装（`pip install .`）。GitHub 标签 `v0.1.0` 与 `pyproject.toml` 中的 `0.1.0` 一致；`pagetrap --version` 输出 `pagetrap 0.1.0`。
+> 发布至 PyPI 后可直接安装 `v0.1.1`（`pip install pagetrap` / `uvx pagetrap`），也可在全新虚拟环境中从源码安装（`pip install .`）。GitHub 标签 `v0.1.1` 与 `pyproject.toml` 中的 `0.1.1` 一致；`pagetrap --version` 输出 `pagetrap 0.1.1`。
 
 *纯 Python 3.11+ 标准库 &middot; 零第三方运行时依赖 &middot; 零 `objdump`/NDK/Gradle 依赖 &middot; 跨平台（Linux / macOS / Windows）*
 
@@ -90,7 +90,7 @@ pagetrap scan path/to/app-release.aab --format json --fail-on medium
 | 命令 | 用途 | 关键参数 |
 | --- | --- | --- |
 | `pagetrap scan <target>` | 只读静态扫描 `.so`、`.aar`、`.apk`、`.aab` 或源码目录 | `--src <jni-cpp-dir>`, `--out <new-dir>`, `--format text\|json`, `--fail-on high\|medium\|low`, `--max-file-bytes N`, `--max-entries N` |
-| `pagetrap --version` | 输出已安装版本号（`pagetrap 0.1.0`）并退出 `0` | — |
+| `pagetrap --version` | 输出已安装版本号（`pagetrap 0.1.1`）并退出 `0` | — |
 
 ### 三态退出码契约
 

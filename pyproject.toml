@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pagetrap"
-version = "0.1.0"
+version = "0.1.1"
 description = "Don't trust readelf alone for Android 16 KB pages: scan .so, .aar, .apk, .aab, and JNI C/C++/Rust sources for hardcoded 4096 assumptions, missing sysconf/getpagesize imports, and RELRO/allocator traps offline."
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.11"
